@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - EduApp</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="container">
+    <!-- Character Face -->
+    <div class="face" id="face">
+        <div class="eye" id="left-eye"><div class="pupil"></div></div>
+        <div class="eye" id="right-eye"><div class="pupil"></div></div>
+    </div>
+
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required><br>
+        <input type="password" id="password" placeholder="Password" required><br>
+        <button type="submit">Login</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    const leftPupil = document.querySelector("#left-eye .pupil");
+    const rightPupil = document.querySelector("#right-eye .pupil");
+    const passwordField = document.getElementById("password");
+    const face = document.getElementById("face");
+
+    // Move pupils based on cursor position
+    document.addEventListener("mousemove", (e) => {
+        const { clientX, clientY } = e;
+        const rect = face.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const angleX = (clientX - centerX) / 30;
+        const angleY = (clientY - centerY) / 30;
+
+        leftPupil.style.transform = `translate(${angleX}px, ${angleY}px)`;
+        rightPupil.style.transform = `translate(${angleX}px, ${angleY}px)`;
+    });
+
+    // Hide eyes when typing password
+    passwordField.addEventListener("focus", () => face.classList.add("hide-eyes"));
+    passwordField.addEventListener("blur", () => face.classList.remove("hide-eyes"));
+
+    // Login logic
+    document.getElementById("loginForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+        const data = {
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+        };
+
+        const res = await fetch("/students/login", {
+            method:"POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        const msg = document.getElementById("message");
+
+        if(result.success){
+            sessionStorage.setItem("studentId", result.studentId);
+            // Redirect to dashboard after login
+            window.location.href = "dashboard.html";
+        } else {
+            msg.innerText = result.message;
+            msg.classList.add("error");
+        }
+    });
+</script>
+
+</body>
+</html>

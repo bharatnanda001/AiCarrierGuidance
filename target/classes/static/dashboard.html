@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - EduApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            margin: 0;
+            padding: 0;
+            background-image: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+        }
+
+        .container {
+            position: relative;
+            width: 1400px;
+            height: 400px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Roboto Slab', serif;
+            font-size: 3rem;
+            margin-bottom: 40px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-card {
+            position: absolute;
+            background: #f7971e;
+            color: #fff;
+            border-radius: 12px;
+            width: 200px;
+            height: 160px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+            background: #ffb347;
+        }
+
+        .dashboard-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-card p {
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        /* Positions of cards */
+        #scholarshipBtn { top: 180px; left: 50px; }
+        #collegeBtn { top: 180px; left: 320px; }
+        #schoolBtn { top: 180px; left: 590px; }
+        #testBtn { top: 180px; left: 860px; }
+        #courseBtn { top: 180px; left: 1130px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Dashboard</h1>
+
+    <div class="dashboard-card" id="scholarshipBtn">
+        <h2>Scholarship</h2>
+        <p>Find scholarships suitable for your profile.</p>
+    </div>
+
+    <div class="dashboard-card" id="collegeBtn">
+        <h2>Colleges / Universities</h2>
+        <p>Explore colleges and courses available for you.</p>
+    </div>
+
+    <div class="dashboard-card" id="schoolBtn">
+        <h2>Schools (10th)</h2>
+        <p>Get information about schools for your class 10th.</p>
+    </div>
+
+    <div class="dashboard-card" id="testBtn">
+        <h2>Take a Test</h2>
+        <p>Evaluate yourself and find the right career path.</p>
+    </div>
+
+    <div class="dashboard-card" id="courseBtn">
+        <h2>Course to Career Path</h2>
+        <p>Plan your career based on courses you choose.</p>
+    </div>
+</div>
+
+<script>
+    const studentId = sessionStorage.getItem("studentId");
+    if(!studentId){
+        alert("You must login first!");
+        window.location.href = "login.html";
+    }
+
+    document.getElementById("scholarshipBtn").addEventListener("click", () => {
+        alert("Redirect to scholarship page (to be implemented)");
+    });
+
+    document.getElementById("collegeBtn").addEventListener("click", () => {
+        alert("Redirect to colleges/universities page (to be implemented)");
+    });
+
+    document.getElementById("schoolBtn").addEventListener("click", () => {
+        alert("Redirect to schools page (to be implemented)");
+    });
+
+    document.getElementById("testBtn").addEventListener("click", () => {
+        window.location.href = "profile.html";
+    });
+
+<!--    document.getElementById("testBtn").addEventListener("click", () => {-->
+<!--    window.location.href = "quiz.html"; // redirect to your quiz page-->
+<!--});-->
+
+
+    // Redirect to Course to Career Path page
+    document.getElementById("courseBtn").addEventListener("click", () => {
+        window.location.href = "course-to-career.html";
+    });
+</script>
+
+</body>
+</html>

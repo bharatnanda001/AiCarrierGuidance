@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Your Profile - EduApp</title>
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Complete Your Profile</h2>
+
+    <form id="profileForm" method="post" action="/updateProfile">
+        <input type="hidden" id="studentId" name="id">
+
+        <label for="className">Class:</label>
+        <input type="text" id="className" name="studentClass" placeholder="Enter your class" required>
+
+        <label for="favoriteSubject">Favorite Subject:</label>
+        <input type="text" id="favoriteSubject" name="favoriteSubject" placeholder="Favorite Subject" required>
+
+        <label for="aim">Career Aim:</label>
+        <input type="text" id="aim" name="aim" placeholder="Career Aim" required>
+
+        <label for="hobby">Hobbies (comma separated):</label>
+        <input type="text" id="hobby" name="hobbies" placeholder="Reading, Coding, Music" required>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" placeholder="Enter your age" min="5" max="100" required>
+
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select your gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Save Profile</button>
+    </form>
+</div>
+
+<script>
+    const studentId = sessionStorage.getItem("studentId");
+    if (!studentId) {
+        alert("Please login first.");
+        window.location.href = "login.html";
+    } else {
+        document.getElementById("studentId").value = studentId;
+    }
+</script>
+
+</body>
+</html>

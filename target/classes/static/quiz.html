@@ -1,0 +1,159 @@
+<!--&lt;!&ndash;<!DOCTYPE html>&ndash;&gt;-->
+<!--&lt;!&ndash;<html>&ndash;&gt;-->
+<!--&lt;!&ndash;<head>&ndash;&gt;-->
+<!--&lt;!&ndash;    <title>Quiz</title>&ndash;&gt;-->
+<!--&lt;!&ndash;</head>&ndash;&gt;-->
+<!--&lt;!&ndash;<body>&ndash;&gt;-->
+<!--&lt;!&ndash;<h1>Quiz</h1>&ndash;&gt;-->
+<!--&lt;!&ndash;<div id="quiz-container">Loading...</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;<script>&ndash;&gt;-->
+<!--&lt;!&ndash;    async function loadQuiz(){&ndash;&gt;-->
+<!--&lt;!&ndash;        const res = await fetch("/advisor/quiz/questions");&ndash;&gt;-->
+<!--&lt;!&ndash;        const questions = await res.json();&ndash;&gt;-->
+
+<!--&lt;!&ndash;        const container = document.getElementById("quiz-container");&ndash;&gt;-->
+<!--&lt;!&ndash;        container.innerHTML = "";&ndash;&gt;-->
+
+<!--&lt;!&ndash;        questions.forEach(q=>{&ndash;&gt;-->
+<!--&lt;!&ndash;            const div = document.createElement("div");&ndash;&gt;-->
+<!--&lt;!&ndash;            div.innerHTML = `&ndash;&gt;-->
+<!--&lt;!&ndash;                <p>${q.questionTitle}</p>&ndash;&gt;-->
+<!--&lt;!&ndash;                <label><input type="radio" name="q${q.id}" value="${q.option1}"> ${q.option1}</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;                <label><input type="radio" name="q${q.id}" value="${q.option2}"> ${q.option2}</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;                <label><input type="radio" name="q${q.id}" value="${q.option3}"> ${q.option3}</label><br>&ndash;&gt;-->
+<!--&lt;!&ndash;                <label><input type="radio" name="q${q.id}" value="${q.option4}"> ${q.option4}</label><br><hr>&ndash;&gt;-->
+<!--&lt;!&ndash;            `;&ndash;&gt;-->
+<!--&lt;!&ndash;            container.appendChild(div);&ndash;&gt;-->
+<!--&lt;!&ndash;        });&ndash;&gt;-->
+<!--&lt;!&ndash;    }&ndash;&gt;-->
+
+<!--&lt;!&ndash;    window.onload = loadQuiz;&ndash;&gt;-->
+<!--&lt;!&ndash;</script>&ndash;&gt;-->
+<!--&lt;!&ndash;</body>&ndash;&gt;-->
+<!--&lt;!&ndash;</html>&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&ndash;&gt;-->
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Career Quiz - EduApp</title>-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500&display=swap" rel="stylesheet">-->
+<!--    <style>-->
+<!--        body {-->
+<!--            font-family: 'Quicksand', sans-serif;-->
+<!--            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);-->
+<!--            margin: 0;-->
+<!--            padding: 0;-->
+<!--            display: flex;-->
+<!--            justify-content: center;-->
+<!--            align-items: center;-->
+<!--            height: 100vh;-->
+<!--        }-->
+
+<!--        .quiz-container {-->
+<!--            background: #fff;-->
+<!--            padding: 40px;-->
+<!--            border-radius: 15px;-->
+<!--            box-shadow: 0 10px 20px rgba(0,0,0,0.2);-->
+<!--            width: 600px;-->
+<!--            text-align: center;-->
+<!--        }-->
+
+<!--        #questionContainer {-->
+<!--            font-size: 1.2rem;-->
+<!--            margin-bottom: 20px;-->
+<!--        }-->
+
+<!--        input[type="text"] {-->
+<!--            width: 80%;-->
+<!--            padding: 10px;-->
+<!--            margin-bottom: 20px;-->
+<!--            border-radius: 8px;-->
+<!--            border: 1px solid #ccc;-->
+<!--            font-size: 1rem;-->
+<!--        }-->
+
+<!--        button {-->
+<!--            padding: 10px 20px;-->
+<!--            font-size: 1rem;-->
+<!--            border: none;-->
+<!--            border-radius: 8px;-->
+<!--            background: #f7971e;-->
+<!--            color: white;-->
+<!--            cursor: pointer;-->
+<!--            transition: background 0.3s;-->
+<!--        }-->
+
+<!--        button:hover {-->
+<!--            background: #ffb347;-->
+<!--        }-->
+<!--    </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="quiz-container">-->
+<!--    <div id="questionContainer">Loading question...</div>-->
+<!--    <input type="text" id="answerInput" placeholder="Type your answer here">-->
+<!--    <br>-->
+<!--    <button id="submitBtn">Submit</button>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--    const careerField = "engineering"; // Change dynamically if needed-->
+<!--    let quizToken = "";-->
+
+<!--    // Fetch first question-->
+<!--    function loadQuestion() {-->
+<!--        fetch(`http://localhost:8080/career-quiz/start?careerField=${careerField}`)-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => {-->
+<!--                console.log("API Response:", data);-->
+<!--                if (data.question) {-->
+<!--                    quizToken = data.token;-->
+<!--                    document.getElementById("questionContainer").innerText = data.question;-->
+<!--                } else {-->
+<!--                    document.getElementById("questionContainer").innerText = "No question received.";-->
+<!--                    document.getElementById("answerInput").style.display = "none";-->
+<!--                    document.getElementById("submitBtn").style.display = "none";-->
+<!--                }-->
+<!--            })-->
+<!--            .catch(err => console.error("Error fetching quiz:", err));-->
+<!--    }-->
+
+<!--    loadQuestion();-->
+
+<!--    // Submit answer and load next question-->
+<!--    document.getElementById("submitBtn").addEventListener("click", () => {-->
+<!--        const answer = document.getElementById("answerInput").value;-->
+<!--        if (!answer) {-->
+<!--            alert("Please enter an answer.");-->
+<!--            return;-->
+<!--        }-->
+
+<!--        fetch(`http://localhost:8080/career-quiz/answer?token=${quizToken}&answer=${encodeURIComponent(answer)}`)-->
+<!--            .then(res => res.json())-->
+<!--            .then(data => {-->
+<!--                console.log("Answer response:", data);-->
+<!--                if (data.question) {-->
+<!--                    // Show next question-->
+<!--                    document.getElementById("questionContainer").innerText = data.question;-->
+<!--                    document.getElementById("answerInput").value = "";-->
+<!--                    quizToken = data.token; // Update token for next step-->
+<!--                } else if (data.result) {-->
+<!--                    // Quiz completed-->
+<!--                    document.getElementById("questionContainer").innerText = "Quiz completed! Your career suggestion: " + data.result;-->
+<!--                    document.getElementById("answerInput").style.display = "none";-->
+<!--                    document.getElementById("submitBtn").style.display = "none";-->
+<!--                } else {-->
+<!--                    document.getElementById("questionContainer").innerText = "Unexpected response from API.";-->
+<!--                }-->
+<!--            })-->
+<!--            .catch(err => console.error("Error submitting answer:", err));-->
+<!--    });-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+

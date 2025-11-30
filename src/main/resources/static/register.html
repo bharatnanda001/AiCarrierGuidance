@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - EduApp</title>
+    <link rel="stylesheet" href="css/register.css">
+    <style>
+        /* Quick styling for messages */
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+        }
+        #message.success {
+            color: green;
+        }
+        #message.error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Character Face -->
+    <div class="face" id="face">
+        <div class="eye" id="left-eye"><div class="pupil"></div></div>
+        <div class="eye" id="right-eye"><div class="pupil"></div></div>
+    </div>
+
+    <h2>Register</h2>
+
+    <form id="registerForm">
+        <input type="text" id="name" placeholder="Name" required><br>
+        <input type="email" id="email" placeholder="Email" required><br>
+        <input type="password" id="password" placeholder="Password" required><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    const leftPupil = document.querySelector("#left-eye .pupil");
+    const rightPupil = document.querySelector("#right-eye .pupil");
+    const passwordField = document.getElementById("password");
+    const face = document.getElementById("face");
+
+    // Move pupils based on cursor position
+    document.addEventListener("mousemove", (e) => {
+        const { clientX, clientY } = e;
+        const rect = face.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const angleX = (clientX - centerX) / 30;
+        const angleY = (clientY - centerY) / 30;
+
+        leftPupil.style.transform = `translate(${angleX}px, ${angleY}px)`;
+        rightPupil.style.transform = `translate(${angleX}px, ${angleY}px)`;
+    });
+
+    // Hide eyes when typing password
+    passwordField.addEventListener("focus", () => {
+        face.classList.add("hide-eyes");
+    });
+
+    passwordField.addEventListener("blur", () => {
+        face.classList.remove("hide-eyes");
+    });
+
+    // ✅ Updated Register Form Submission
+    document.getElementById("registerForm").addEventListener("submit", async function(e){
+        e.preventDefault();
+        const data = {
+            name: document.getElementById("name").value,
+            email: document.getElementById("email").value,
+            password: document.getElementById("password").value
+        };
+
+        const res = await fetch("/students/register", {
+            method: "POST",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(data)
+        });
+
+        const msg = document.getElementById("message");
+        if(res.ok){
+            msg.innerText = "✅ Registration successful! Redirecting to login...";
+            msg.classList.remove("error");
+            msg.classList.add("success");
+
+            // Wait 1.5s so user sees message, then go to login page
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1500);
+        } else {
+            const text = await res.text();
+            msg.innerText = "❌ " + text;
+            msg.classList.remove("success");
+            msg.classList.add("error");
+        }
+    });
+</script>
+
+</body>
+</html>

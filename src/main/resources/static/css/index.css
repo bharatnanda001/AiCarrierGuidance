@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduApp - Home</title>
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Animated Gradient Background */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Gradient Animation */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 900px; /* Increased to prevent wrapping */
+            padding: 20px;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Main heading */
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            white-space: nowrap; /* Keep in one line */
+        }
+
+        .brand {
+            color: #ffd700;
+            text-shadow: 0px 0px 8px rgba(255, 215, 0, 0.7);
+            position: relative;
+        }
+
+        /* Underline Animation */
+        .brand::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 3px;
+            background: #ffd700;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .brand:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Tagline */
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Buttons container */
+        .home-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Button styling */
+        .btn {
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2575fc;
+            background-color: #fff;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Outline button style */
+        .btn-outline {
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+
+        /* Footer */
+        footer {
+            position: absolute;
+            bottom: 10px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive heading for small screens */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+                white-space: normal; /* Allow wrapping only on very small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>Welcome to <span class="brand">Career Compass</span></h1>
+    <p class="tagline">Navigate Your Education & Career Path 🚀</p>
+
+    <div class="home-buttons">
+        <a class="btn" href="login.html">Login</a>
+        <a class="btn btn-outline" href="register.html">Register</a>
+    </div>
+</div>
+
+<footer>
+    <p>📚 Learn • Plan • Achieve | &copy; 2025 EduApp</p>
+</footer>
+
+</body>
+</html>
